@@ -1,6 +1,6 @@
 // 阿彌陀經定課：離線快取。改了任何檔案就把 VER 的數字加一，手機下次連網時會換新。
 const PRE='amitabha-daily-';
-const VER=PRE+'10';
+const VER=PRE+'11';
 const FONTS=PRE+'fonts'; // 字型另外存，換版本時不清
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./icon-maskable-512.png'];
 self.addEventListener('install',e=>{

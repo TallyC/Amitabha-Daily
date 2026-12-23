@@ -55,8 +55,8 @@ h2{white-space:nowrap;font-weight:500;font-size:min(calc(var(--ui)*1.75),calc((1
 .warn{background:var(--today);color:var(--ink);border-radius:8px;padding:8px 12px;font-size:calc(var(--ui)*0.875);margin:6px 0}
 /* ritual list */
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:calc(var(--gap)*.4)}
-.steps li{display:grid;grid-template-columns:calc(var(--ui)*2.6) minmax(0,1fr);align-items:stretch}
-.steps .n{text-align:right;padding-right:12px;color:var(--mute);font-size:calc(var(--ui)*0.9375);align-self:center;font-variant-numeric:tabular-nums}
+.steps li{display:grid;grid-template-columns:calc(var(--ui)*3.2) minmax(0,1fr);align-items:stretch}
+.steps .n{text-align:right;padding-right:10px;white-space:nowrap;color:var(--mute);font-size:calc(var(--ui)*0.9375);align-self:center;font-variant-numeric:tabular-nums}
 .steps .b{border-left:3px solid var(--ink);padding:8px 0 8px 12px;text-align:left;font-size:calc(var(--ui)*1.25);min-height:48px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .steps .b.sutra{border-color:var(--red)}
 .steps .b .tiny{font-family:system-ui,-apple-system,sans-serif}
@@ -99,7 +99,7 @@ h2{white-space:nowrap;font-weight:500;font-size:min(calc(var(--ui)*1.75),calc((1
 .jt b{font:400 calc(var(--ui)*1.4)/1.4 "LXGW WenKai TC","Kaiti TC",serif;letter-spacing:.12em;white-space:nowrap}
 .jt span{font-size:calc(var(--ui)*0.875);color:var(--mute)}
 .jtl{display:block;font-family:"LXGW WenKai TC","Kaiti TC","STKaiti","Noto Serif CJK TC",serif;letter-spacing:.2em;color:var(--ink2)}.jtl.jtr{color:var(--mute);letter-spacing:.06em;padding-inline-start:3em}.jtl .nw{white-space:nowrap}.txt.v .jtl{margin-left:.15em}.txt.v .jtl.jtr{margin-left:1.2em}.txt.h .jtl.jtr{margin-bottom:.8em}
-.nav2{display:flex;}.h-mode .nav2{flex-direction:row-reverse}.nav2{justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding-top:4px}
+.nav2{display:flex;}.h-mode .nav2{flex-direction:row-reverse}.app[data-hand=right] #v-read .nav2{flex-direction:row-reverse}.app[data-hand=left] #v-read .nav2{flex-direction:row}.nav2{justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding-top:4px}
 .nav2 button{min-height:48px;min-width:48px;font-size:calc(var(--ui)*1.0625);padding:0 6px}
 .nav2 .nx{color:var(--red);font-weight:500}
 .nav2 button:disabled{color:var(--line);opacity:.6;cursor:default}
@@ -133,7 +133,7 @@ select,input[type=date],input[type=text],textarea{font:inherit;font-size:calc(va
 #v-read .rh{border-bottom:0;padding-bottom:0}.app:not(.h-mode) #v-read .rh,.app:not(.h-mode) #v-drill .rh{text-align:right}.app:not(.h-mode) #v-read .jt{flex-direction:row-reverse;justify-content:flex-start;text-align:right}
 #v-read .rh h3{font-size:15px;line-height:22px;font-weight:400;letter-spacing:.08em;color:var(--mute);margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #xBg{row-gap:6px}#xBg button{min-height:48px}#v-read .rh .tiny{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}#rKind{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rbar button{flex:none}#rJt{display:none!important}#v-read .nav2 button{font-size:min(calc(var(--ui)*1.0625),24px)}
-#v-read .nav2{border-top-color:transparent}
+#v-read .nav2{border-top-color:transparent}.h-mode #v-read:not([hidden]){display:flex;flex-direction:column;min-height:calc(100dvh - 42px - max(14px,env(safe-area-inset-top)) - env(safe-area-inset-bottom))}.h-mode #v-read .nav2{margin-top:auto}
 .rbar,.rpanel{position:fixed;left:0;right:0;margin:0 auto;max-width:560px;z-index:7;background:var(--card);transition:opacity .2s,transform .2s;opacity:0;pointer-events:none}
 .rbar{top:0;transform:translateY(-8px);display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:calc(56px + env(safe-area-inset-top));padding:env(safe-area-inset-top) clamp(12px,4vw,28px) 0;box-shadow:0 1px 0 var(--rule),0 6px 16px rgba(0,0,0,.08);font-size:calc(var(--ui)*0.9375);color:var(--mute)}
 .rbar button{min-height:48px;min-width:48px;padding:0 6px;color:var(--ink)}
@@ -197,7 +197,7 @@ select,input[type=date],input[type=text],textarea{font:inherit;font-size:calc(va
 <section class="view" id="v-home">
  <div class="cover">
   <svg class="sky" viewBox="0 0 390 420" preserveAspectRatio="xMinYMin slice" aria-hidden="true" focusable="false"><defs><radialGradient id="scHalo" cx=".5" cy=".5" r=".5"><stop offset="0" style="stop-color:var(--glow)" stop-opacity=".42"/><stop offset=".6" style="stop-color:var(--glow)" stop-opacity=".12"/><stop offset="1" style="stop-color:var(--glow)" stop-opacity="0"/></radialGradient></defs><circle cx="110" cy="170" r="170" fill="url(#scHalo)"/><circle class="sc-star" cx="262" cy="40" r="1.76"/><circle class="sc-star" cx="318" cy="92" r="1.35"/><circle class="sc-star" cx="352" cy="30" r="2.03"/><circle class="sc-star" cx="214" cy="118" r="1.22"/><circle class="sc-star" cx="290" cy="150" r="1.49"/><circle class="sc-star" cx="372" cy="180" r="1.08"/><circle class="sc-star" cx="238" cy="62" r="1.08"/><circle class="sc-star" cx="336" cy="128" r="1.62"/><circle class="sc-star" cx="190" cy="28" r="1.35"/><circle class="sc-star" cx="366" cy="86" r="1.22"/><circle class="sc-star" cx="276" cy="104" r="0.94"/><circle class="sc-star" cx="306" cy="18" r="1.22"/><path d="M110,170L-125,84M110,170L-82,9M110,170L-15,-47M110,170L67,-76M110,170L153,-76M110,170L235,-47" class="sc-ray"/></svg><svg class="pond" viewBox="0 440 390 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs><linearGradient id="scWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--glow)" stop-opacity="0"/><stop offset=".3" style="stop-color:var(--glow)" stop-opacity=".15"/><stop offset=".62" style="stop-color:var(--glow)" stop-opacity=".22"/><stop offset=".92" style="stop-color:var(--glow)" stop-opacity="0"/></linearGradient><linearGradient id="scFadeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#fff" stop-opacity="1"/></linearGradient><linearGradient id="scFadeH" x1="0" y1="0" x2="1" y2="0"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient><mask id="scFadeR" maskUnits="userSpaceOnUse" x="0" y="440" width="390" height="260"><rect x="0" y="440" width="390" height="260" fill="url(#scFadeH)"/></mask><mask id="scFade" maskUnits="userSpaceOnUse" x="0" y="440" width="390" height="260"><rect x="0" y="440" width="390" height="260" fill="url(#scFadeG)"/></mask><radialGradient id="gb"><stop offset="0" stop-color="#7f9db3" stop-opacity=".32"/><stop offset="1" stop-color="#7f9db3" stop-opacity="0"/></radialGradient><radialGradient id="gy"><stop offset="0" stop-color="#d9ae4d" stop-opacity=".32"/><stop offset="1" stop-color="#d9ae4d" stop-opacity="0"/></radialGradient><radialGradient id="gr"><stop offset="0" stop-color="#c06a58" stop-opacity=".32"/><stop offset="1" stop-color="#c06a58" stop-opacity="0"/></radialGradient><radialGradient id="gw"><stop offset="0" stop-color="#fffdf6" stop-opacity=".32"/><stop offset="1" stop-color="#fffdf6" stop-opacity="0"/></radialGradient><filter id="scBlur" filterUnits="userSpaceOnUse" x="-100" y="200" width="600" height="560"><feGaussianBlur stdDeviation="9"/></filter><mask id="scCut" maskUnits="userSpaceOnUse" x="-100" y="200" width="600" height="560"><rect x="-100" y="200" width="600" height="560" fill="#fff"/><rect id="scCutR" x="400" y="300" width="0" height="0" fill="#000" filter="url(#scBlur)"/></mask></defs><rect x="0" y="440" width="390" height="260" fill="url(#scWater)"/><g mask="url(#scCut)"><g mask="url(#scFadeR)"><path d="M0,466Q13,463.0 26,466Q39,463.0 52,466Q65,463.0 78,466Q91,463.0 104,466Q117,463.0 130,466Q143,463.0 156,466Q169,463.0 182,466Q195,463.0 208,466Q221,463.0 234,466Q247,463.0 260,466Q273,463.0 286,466Q299,463.0 312,466Q325,463.0 338,466Q351,463.0 364,466Q377,463.0 390,466Q403,463.0 416,466M0,491Q13,487.6 26,491Q39,487.6 52,491Q65,487.6 78,491Q91,487.6 104,491Q117,487.6 130,491Q143,487.6 156,491Q169,487.6 182,491Q195,487.6 208,491Q221,487.6 234,491Q247,487.6 260,491Q273,487.6 286,491Q299,487.6 312,491Q325,487.6 338,491Q351,487.6 364,491Q377,487.6 390,491Q403,487.6 416,491M0,516Q13,512.2 26,516Q39,512.2 52,516Q65,512.2 78,516Q91,512.2 104,516Q117,512.2 130,516Q143,512.2 156,516Q169,512.2 182,516Q195,512.2 208,516Q221,512.2 234,516Q247,512.2 260,516Q273,512.2 286,516Q299,512.2 312,516Q325,512.2 338,516Q351,512.2 364,516Q377,512.2 390,516Q403,512.2 416,516M0,541Q13,536.8 26,541Q39,536.8 52,541Q65,536.8 78,541Q91,536.8 104,541Q117,536.8 130,541Q143,536.8 156,541Q169,536.8 182,541Q195,536.8 208,541Q221,536.8 234,541Q247,536.8 260,541Q273,536.8 286,541Q299,536.8 312,541Q325,536.8 338,541Q351,536.8 364,541Q377,536.8 390,541Q403,536.8 416,541M0,566Q13,561.4 26,566Q39,561.4 52,566Q65,561.4 78,566Q91,561.4 104,566Q117,561.4 130,566Q143,561.4 156,566Q169,561.4 182,566Q195,561.4 208,566Q221,561.4 234,566Q247,561.4 260,566Q273,561.4 286,566Q299,561.4 312,566Q325,561.4 338,566Q351,561.4 364,566Q377,561.4 390,566Q403,561.4 416,566M0,591Q13,586.0 26,591Q39,586.0 52,591Q65,586.0 78,591Q91,586.0 104,591Q117,586.0 130,591Q143,586.0 156,591Q169,586.0 182,591Q195,586.0 208,591Q221,586.0 234,591Q247,586.0 260,591Q273,586.0 286,591Q299,586.0 312,591Q325,586.0 338,591Q351,586.0 364,591Q377,586.0 390,591Q403,586.0 416,591M0,616Q13,610.6 26,616Q39,610.6 52,616Q65,610.6 78,616Q91,610.6 104,616Q117,610.6 130,616Q143,610.6 156,616Q169,610.6 182,616Q195,610.6 208,616Q221,610.6 234,616Q247,610.6 260,616Q273,610.6 286,616Q299,610.6 312,616Q325,610.6 338,616Q351,610.6 364,616Q377,610.6 390,616Q403,610.6 416,616M0,641Q13,635.2 26,641Q39,635.2 52,641Q65,635.2 78,641Q91,635.2 104,641Q117,635.2 130,641Q143,635.2 156,641Q169,635.2 182,641Q195,635.2 208,641Q221,635.2 234,641Q247,635.2 260,641Q273,635.2 286,641Q299,635.2 312,641Q325,635.2 338,641Q351,635.2 364,641Q377,635.2 390,641Q403,635.2 416,641" class="sc-wave" mask="url(#scFade)"/></g><g class="sc-sand"><circle cx="176" cy="669" r="1.7"/><circle cx="182" cy="667" r="1.4"/><circle cx="72" cy="667" r="1.4"/><circle cx="309" cy="653" r="1.1"/><circle cx="35" cy="678" r="1.5"/><circle cx="16" cy="683" r="1.8"/><circle cx="255" cy="671" r="1.0"/><circle cx="6" cy="668" r="0.9"/><circle cx="74" cy="658" r="0.8"/><circle cx="181" cy="665" r="1.6"/><circle cx="202" cy="672" r="1.3"/><circle cx="258" cy="666" r="1.1"/><circle cx="389" cy="684" r="1.6"/><circle cx="276" cy="661" r="1.0"/><circle cx="113" cy="652" r="1.6"/><circle cx="156" cy="679" r="1.2"/><circle cx="374" cy="679" r="0.8"/><circle cx="82" cy="681" r="1.3"/><circle cx="382" cy="664" r="0.9"/><circle cx="245" cy="676" r="1.1"/><circle cx="34" cy="661" r="1.8"/><circle cx="296" cy="654" r="1.0"/><circle cx="39" cy="652" r="1.6"/><circle cx="69" cy="669" r="1.2"/><circle cx="74" cy="675" r="0.9"/><circle cx="251" cy="654" r="1.2"/><circle cx="83" cy="659" r="1.8"/><circle cx="313" cy="660" r="1.7"/><circle cx="82" cy="663" r="1.7"/><circle cx="250" cy="653" r="1.8"/><circle cx="83" cy="659" r="1.6"/><circle cx="128" cy="660" r="0.9"/><circle cx="35" cy="670" r="1.0"/><circle cx="235" cy="663" r="1.3"/><circle cx="374" cy="666" r="1.4"/><circle cx="338" cy="656" r="1.0"/><circle cx="354" cy="678" r="1.0"/><circle cx="74" cy="675" r="1.7"/><circle cx="77" cy="682" r="1.7"/><circle cx="235" cy="664" r="0.9"/><circle cx="15" cy="683" r="1.0"/><circle cx="275" cy="659" r="1.6"/><circle cx="233" cy="660" r="1.0"/><circle cx="281" cy="652" r="1.0"/><circle cx="218" cy="679" r="1.4"/><circle cx="109" cy="681" r="1.0"/><circle cx="6" cy="659" r="1.2"/><circle cx="24" cy="656" r="1.2"/><circle cx="223" cy="654" r="1.2"/><circle cx="347" cy="683" r="1.5"/></g><ellipse cx="88" cy="616" rx="42" ry="10" class="sc-leaf"/><ellipse cx="168" cy="652" rx="48" ry="11" class="sc-leaf"/><ellipse cx="48" cy="556" rx="30" ry="7" class="sc-leaf"/><ellipse cx="88" cy="594" rx="48" ry="38" fill="url(#gb)"/><path d="M88.0,608.0Q77.8,595.3 62.7,601.2Q72.8,613.9 88.0,608.0ZM88.0,608.0Q84.1,592.2 67.9,591.1Q71.8,606.9 88.0,608.0ZM88.0,608.0Q91.2,592.1 76.9,584.2Q73.8,600.2 88.0,608.0ZM88.0,608.0Q97.6,592.0 88.0,576.0Q78.4,592.0 88.0,608.0ZM88.0,608.0Q102.2,600.2 99.1,584.2Q84.8,592.1 88.0,608.0ZM88.0,608.0Q104.2,606.9 108.1,591.1Q91.9,592.2 88.0,608.0ZM88.0,608.0Q103.2,613.9 113.3,601.2Q98.2,595.3 88.0,608.0Z" fill="#7f9db3" stroke="#5d7a8e" stroke-width="1.12"/><g id="scY"><ellipse cx="300" cy="666" rx="36" ry="8" class="sc-leaf"/><ellipse cx="300" cy="647" rx="38" ry="30" fill="url(#gy)"/><path d="M300.0,658.0Q292.0,648.1 280.2,652.7Q288.2,662.6 300.0,658.0ZM300.0,658.0Q297.0,645.7 284.3,644.8Q287.3,657.2 300.0,658.0ZM300.0,658.0Q302.5,645.5 291.3,639.4Q288.9,651.9 300.0,658.0ZM300.0,658.0Q307.5,645.5 300.0,633.0Q292.5,645.5 300.0,658.0ZM300.0,658.0Q311.1,651.9 308.7,639.4Q297.5,645.5 300.0,658.0ZM300.0,658.0Q312.7,657.2 315.7,644.8Q303.0,645.7 300.0,658.0ZM300.0,658.0Q311.8,662.6 319.8,652.7Q308.0,648.1 300.0,658.0Z" fill="#d9ae4d" stroke="#a9832f" stroke-width="0.88"/></g><ellipse cx="168" cy="626" rx="54" ry="43" fill="url(#gr)"/><path d="M168.0,642.0Q156.5,627.7 139.5,634.4Q150.9,648.6 168.0,642.0ZM168.0,642.0Q163.6,624.2 145.4,623.0Q149.8,640.8 168.0,642.0ZM168.0,642.0Q171.6,624.1 155.5,615.2Q152.0,633.2 168.0,642.0ZM168.0,642.0Q178.8,624.0 168.0,606.0Q157.2,624.0 168.0,642.0ZM168.0,642.0Q184.0,633.2 180.5,615.2Q164.4,624.1 168.0,642.0ZM168.0,642.0Q186.2,640.8 190.6,623.0Q172.4,624.2 168.0,642.0ZM168.0,642.0Q185.1,648.6 196.5,634.4Q179.5,627.7 168.0,642.0Z" fill="#c06a58" stroke="#8f4538" stroke-width="1.26"/><ellipse cx="48" cy="540" rx="33" ry="26" fill="url(#gw)"/><path d="M48.0,550.0Q41.0,541.3 30.6,545.3Q37.6,554.0 48.0,550.0ZM48.0,550.0Q45.3,539.1 34.2,538.4Q36.8,549.3 48.0,550.0ZM48.0,550.0Q50.2,539.0 40.4,533.7Q38.2,544.6 48.0,550.0ZM48.0,550.0Q54.6,539.0 48.0,528.0Q41.4,539.0 48.0,550.0ZM48.0,550.0Q57.8,544.6 55.6,533.7Q45.8,539.0 48.0,550.0ZM48.0,550.0Q59.2,549.3 61.8,538.4Q50.7,539.1 48.0,550.0ZM48.0,550.0Q58.4,554.0 65.4,545.3Q55.0,541.3 48.0,550.0Z" fill="#fbf7ee" stroke="#b8a47e" stroke-width="0.77"/></g></svg>
-  <div class="tt"><h1 class="ttl">阿彌陀經</h1><div class="sub">姚秦・鳩摩羅什 譯</div></div>
+  <div class="tt"><h1 class="ttl">阿彌陀經</h1><div class="sub">姚秦　鳩摩羅什　譯</div></div>
   <div class="cta">
    <div class="warn" id="noSave" hidden>這裡沒辦法保存紀錄，關掉頁面後會消失。</div>
    <button class="resume" id="homeResume" hidden></button>
@@ -273,8 +273,8 @@ select,input[type=date],input[type=text],textarea{font:inherit;font-size:calc(va
  <div class="hd"><h2>設定</h2></div>
  <div id="sBg"></div>
  <div id="sRead"></div>
- <details><summary>報讀唸法</summary>
-  <p class="note">報讀用手機內建語音，有些字會唸錯。左邊是經文，右邊是報讀時改唸的字，畫面上的經文不變。</p>
+ <details><summary>報讀讀音</summary>
+  <p class="note">報讀用手機內建語音，有些字會念錯。左邊是經文，右邊是報讀時改念的字，畫面上的經文不變。</p>
   <div id="sPron"></div>
   <button class="pill" id="sPronAdd">加一列</button> <button class="pill" id="sPronReset">回復預設</button>
  </details>
@@ -286,7 +286,7 @@ select,input[type=date],input[type=text],textarea{font:inherit;font-size:calc(va
  <details><summary>經文說明與待確認處</summary>
   <div class="box">第 1 段背誦表作「<span class="serif">衹樹給孤獨園</span>」，CBETA 作「<span class="serif">祇樹</span>」。兩字形近，常被混用；「衹」音 zhǐ，「祇樹」的「祇」音 qí。這版照背誦表。</div>
   <p class="note">經文依你的背誦表「誦本經文內容」欄，共 27 段，姚秦鳩摩羅什譯，不含往生咒。開經偈、迴向偈與觀音定課工具相同。這個次第是自修的簡化版，不是寺院晚課誦《阿彌陀經》的完整儀軌（另有讚佛偈、往生咒、念佛等）。</p>
-  <p class="note">背誦表與 CBETA T12n0366 相比，以下用字與文句不同。大多是常見流通誦本的寫法，這版都照背誦表。</p>
+  <p class="note">背誦表與 CBETA T12n0366 相比，以下用字與文句不同。多與《大正藏》校勘記所錄宋、元、明本相同，也是常見課誦本的寫法；這版都照背誦表。</p>
   <ul class="diff serif" id="sDiff"></ul>
  </details>
  <details><summary>備份與還原</summary>
@@ -296,7 +296,7 @@ select,input[type=date],input[type=text],textarea{font:inherit;font-size:calc(va
   <p class="note" id="sRestoreNote"></p>
   <p><button class="pill" id="sClear">清除所有紀錄</button> <span class="note" id="sClearNote"></span></p>
  </details>
- <p class="prev">版本 1.1・2026-12-20</p>
+ <p class="prev">版本 1.2・2026-12-23</p>
 </section>
 
 <div class="toast" id="toast" role="status"></div>
@@ -421,8 +421,8 @@ const hq=v=>/enhanced|premium/i.test(v.voiceURI||'')||/Enhanced|Premium|增強|�
 const isYue=v=>!!v&&vLang(v)==='zh-hk';
 const autoV=()=>{const ok=voices.filter(v=>!odd(v)).sort((a,b)=>vRank(a)-vRank(b));const tw=ok.filter(v=>vLang(v)==='zh-tw'),loc=tw.filter(v=>v.localService!==false).sort((a,b)=>(vName(a)==='內建聲音')-(vName(b)==='內建聲音')),mj=v=>/Mei-?jia|美佳/i.test(v.name||'');return tw.find(v=>mj(v)&&hq(v))||loc.find(hq)||tw.find(mj)||loc.find(v=>v.default)||loc[0]||tw[0]||ok.find(v=>vLang(v)==='zh-cn')||null};
 const pickV=()=>savedV()||autoV();
-const vRegion=l=>/hk|yue/i.test(l)?'粵語・香港・不套用報讀唸法':/tw|hant/i.test(l)?'國語・台灣':/cn|hans|cmn/i.test(l)?'普通話・中國大陸':l;
-const vBare=v=>(v.name||'').replace(/[-_](local|network)$/i,'').replace(/^microsoft\s+/i,'').replace(/\s+online\b.*$/i,'').replace(/\s+-\s+.*$/,'').replace(/\s*[(（][^)）]*[)）]/g,'').replace(/\s*(enhanced|premium|compact|增強版?|加強版?|進階版?|高品質)\s*/gi,'');
+const vRegion=l=>/hk|yue/i.test(l)?'粵語・香港・不套用報讀讀音':/tw|hant/i.test(l)?'國語・台灣':/cn|hans|cmn/i.test(l)?'普通話・中國大陸':l;
+const vBare=v=>(v.name||'').replace(/[-_](local|network)$/i,'').replace(/^microsoft\s+/i,'').replace(/\s+online\b.*$/i,'').replace(/\s+-\s+.*$/,'').replace(/\s*[(（][^)）]*[)）]/g,'').replace(/\s*(enhanced|premium|compact|增強版?|加強版?|進階版?|高品質)\s*/gi,'').replace(/普通话/g,'普通話').replace(/粤/g,'粵').replace(/语/g,'語').replace(/国/g,'國');
 const vKey=v=>vBare(v).replace(/[-_\s]/g,'').toLowerCase();
 const VZH2={meijia:'美佳',tingting:'婷婷',sinji:'善怡',liya:'莉雅',yuna:'宇娜',lili:'莉莉',lilian:'莉莉安',shasha:'莎莎',dongmei:'冬梅',fang:'芳',binbin:'彬彬',lanlan:'蘭蘭',yushu:'語舒',hanhan:'涵涵',yating:'雅婷',zhiwei:'志偉',hsiaochen:'曉臻',hsiaoyu:'曉雨',yunjhe:'雲哲',huihui:'慧慧',yaoyao:'瑤瑤',kangkang:'康康'};
 const vName=v=>{const raw=vBare(v).trim(),x=raw.match(/^[a-z]{2,3}[-_][a-z]{2}[-_]x[-_]([a-z0-9]+)/i);if(x)return 'Google 聲音 '+x[1].slice(-1).toUpperCase();if(VZH2[vKey(v)])return VZH2[vKey(v)];if(!raw||/^[a-z]{2,3}[-_](tw|hk|cn|mo|sg|hant|hans)\b/i.test(raw)||/^(chinese|mandarin|cantonese|中文|國語|国语|普通話|普通话|粵語|粤语|廣東話|漢語|汉语)(\s|$)/i.test(raw))return '內建聲音';return VZH2[vKey(v)]||raw};
@@ -470,10 +470,10 @@ function sayOne(text,g,onEnd){
    if(el>1500&&!speechSynthesis.speaking&&!speechSynthesis.pending){if(started)end(true);else{fired=true;clearInterval(wd);stopTTS();toast(DEV==='ios'?'語音沒有出聲，請檢查靜音鍵後再按一次':'語音沒有出聲，請檢查音量後再按一次')}}},1000)};
  const wait=150-(Date.now()-(TTS.cut||0));wait>0?setTimeout(go,wait):go();
 }
-const RATES=[['慢',.7],['中',.85],['常',1]];
+const RATES=[['慢',.7],['稍慢',.85],['正常',1]];
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){if(TTS.on){const k=TTS.idx||0;stopTTS();if(view==='read'){S.ri=k;save()}TTS.paused=true}}
- else{if(view==='read')awake(true);if(TTS.paused){TTS.paused=false;toast(view==='drill'?'報讀已暫停，再按一次就接著唸':'報讀已暫停。輕點經文，再按「報讀」從剛才那句接續',4500)}
+ else{if(view==='read')awake(true);if(TTS.paused){TTS.paused=false;toast(view==='drill'?'報讀已暫停，再按一次就接著念':'報讀已暫停。輕點經文，再按「報讀」從剛才那句接續',4500)}
   applyBg();if(view==='set')drawBg();if(lastDay!==today()){lastDay=today();redraw()}}
 });
 let lastDay=today();
@@ -498,7 +498,7 @@ function go(v,fromPop){
  if(!['read','drill'].includes(v)||v!==view)stopTTS();
  document.body.classList.toggle('reading',v==='read');setChrome(false);
  if(v==='read'&&RM==='free'&&!S.freeHint){S.freeHint=true;S.tapHint=true;save();setTimeout(()=>{if(view==='read')toast('隨意念誦：不念開經偈、迴向偈，也不記錄。'+(S.hand==='off'?'輕點經文':'點經文中間')+'可叫出報讀與目錄；報讀時再點某句，就從那句念。',7000)},300)}
- if(v==='read'&&!S.tapHint){S.tapHint=true;save();setTimeout(()=>{if(view==='read')toast((S.hand==='off'?'輕點經文':'點經文中間')+'，會出現報讀與設定，再點一下就收起。報讀時先叫出控制，再點某一句，就從那句接著唸。',6500)},300)}
+ if(v==='read'&&!S.tapHint){S.tapHint=true;save();setTimeout(()=>{if(view==='read')toast((S.hand==='off'?'輕點經文':'點經文中間')+'，會出現報讀與設定，再點一下就收起。報讀時先叫出控制，再點某一句，就從那句接著念。',6500)},300)}
  if(window.__aaClose)window.__aaClose();view=v;applyBg();$$('.view').forEach(x=>x.hidden=x.id!=='v-'+v);window.scrollTo(0,0);
  S.view=v;save();awake(v==='read');
  (DRAW[v]||(()=>{}))();
@@ -507,7 +507,7 @@ function redraw(){if(view==='read'||view==='drill')return;(DRAW[view]||(()=>{}))
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 document.addEventListener('touchstart',()=>{},{passive:true});
 const uiOf=fs=>Math.max(16,Math.min(30,Math.round(fs*.88)));
-function applyType(){const ap=$('.app');if(ap)ap.classList.toggle('h-mode',S.dir==='h');document.documentElement.style.setProperty('--fs',S.fs+'px');document.documentElement.style.setProperty('--ui',uiOf(S.fs)+'px');document.documentElement.style.setProperty('--lh',S.lh);requestAnimationFrame(()=>layoutHome())}
+function applyType(){const ap=$('.app');if(ap){ap.classList.toggle('h-mode',S.dir==='h');ap.dataset.hand=S.hand}document.documentElement.style.setProperty('--fs',S.fs+'px');document.documentElement.style.setProperty('--ui',uiOf(S.fs)+'px');document.documentElement.style.setProperty('--lh',S.lh);requestAnimationFrame(()=>layoutHome())}
 setInterval(()=>{if(lastDay!==today()){lastDay=today();redraw()}else if(view==='mem')drawMem();else if(view==='drill')drawTicks()},30000);
 
 /* home */
@@ -626,7 +626,7 @@ function drawRead(){
  $('#rAuto').onclick=()=>{S.auto=!S.auto;save();$('#rAuto').classList.toggle('on',S.auto);$('#rAuto').setAttribute('aria-pressed',S.auto)};
  TTS.upd=()=>{const b=$('#rSay');if(b&&view==='read'){b.textContent=TTS.on?'停止':'報讀';b.classList.toggle('on',TTS.on)}};TTS.upd();
  $('#rSay').onclick=()=>{if(TTS.on){stopTTS();return}const from=S.disp==='one'?ri:(TTS.idx!=null&&TTS.ctx==='r'+s.pos&&TTS.idx<phs.length?TTS.idx:0);readFrom(from)};
- $('#rPage').onclick=e=>{if(!chromeOn){const z=handZone(e);if(z){if(TTS.on){setChrome(true,5000);return}const fs=S.sess;if(z>0&&fs&&fs.free&&fs.pos>=fs.pages.length-1&&(S.disp!=='one'||ri>=readPhs().length-1)){toast('已到經末，按「結束」回首頁。');return}const b=$(z>0?'#rNext':'#rPrev');if(b&&!b.disabled)b.click();return}setChrome(true,5000);return}const x=e.target.closest('.ph');if(TTS.on&&x&&S.disp!=='one')readFrom(+x.dataset.i);setChrome(false)};
+ $('#rPage').onclick=e=>{if(!chromeOn){const z=handZone(e);if(z){if(TTS.on){setChrome(true,5000);return}const fs=S.sess;if(z>0&&fs&&fs.pos>=fs.pages.length-1&&(S.disp!=='one'||ri>=readPhs().length-1)){toast(fs.free?'已到經末，按「結束」回首頁。':'已到最後一頁，按「'+$('#rNext').textContent+'」完成定課。');return}const b=$(z>0?'#rNext':'#rPrev');if(b&&!b.disabled)b.click();return}setChrome(true,5000);return}const x=e.target.closest('.ph');if(TTS.on&&x&&S.disp!=='one')readFrom(+x.dataset.i);setChrome(false)};
  const lastPage=s.pos>=s.pages.length-1;
  const endF=s.free&&(isAll||(lastPage&&(S.disp!=='one'||ri>=phs.length-1)));
  $('#rNext').textContent=endF?'結束':S.disp==='one'?'下一句':(lastPage?(s.full?'圓滿':'完成'):'下一頁');
@@ -679,7 +679,7 @@ function readSetHTML(){return `<div class="row"><label>書寫方向</label><div 
  <p class="sample serif" aria-hidden="true">如是我聞，一時佛在舍衛國</p><p class="tiny">字級一起調整經文和所有按鈕文字。</p>
  <div class="row"><label>報讀速度</label><div class="seg2" id="xRate">${RATES.map(([n,v])=>`<button data-r="${v}" class="${Math.abs(S.rate-v)<.01?'on':''}">${n}</button>`).join('')}</div></div>`}
 function bindReadSet(root,after){
- root.querySelectorAll('#xHand button').forEach(b=>b.onclick=()=>{S.hand=b.dataset.v;save();after();if(S.hand!=='off')toast(HANDN[S.hand],5000)});
+ root.querySelectorAll('#xHand button').forEach(b=>b.onclick=()=>{S.hand=b.dataset.v;save();applyType();after();if(S.hand!=='off')toast(HANDN[S.hand],5000)});
  root.querySelectorAll('#xDir button').forEach(b=>b.onclick=()=>{S.dir=b.dataset.v;save();applyType();after()});
  root.querySelectorAll('#xDisp button').forEach(b=>b.onclick=()=>{const fs=S.sess;if(fs&&fs.free&&view==='read'){let u=fs.pages[fs.pos],w=0;if(S.disp==='all'){const i=(TTS.idx!=null&&TTS.ctx==='r'+fs.pos)?TTS.idx:(S.ri||0);let off=0;u=0;for(let k=0;k<UPH.length;k++){if(i<off+UPH[k].length){u=k;w=i-off;break}off+=UPH[k].length}}else w=S.disp==='one'?ri:((TTS.idx!=null&&TTS.ctx==='r'+fs.pos)?TTS.idx:(S.ri||0));w=Math.max(0,Math.min(w,UPH[u].length-1));stopTTS();S.disp=b.dataset.v;if(S.disp==='all'){let off=0;for(let k=0;k<u;k++)off+=UPH[k].length;fs.pos=0;ri=0;S.ri=off+w;TTS.idx=(off+w)||null;TTS.ctx='r0'}else{fs.pos=fs.pages.indexOf(u);ri=S.disp==='one'?w:0;S.ri=w;TTS.idx=(S.disp!=='one'&&w)?w:null;TTS.ctx='r'+fs.pos}save();after();return}S.disp=b.dataset.v;ri=0;S.ri=0;save();after()});
  root.querySelectorAll('#xRate button').forEach(b=>b.onclick=()=>{S.rate=+b.dataset.r;save();root.querySelectorAll('#xRate button').forEach(x=>x.classList.toggle('on',x===b))});
@@ -746,7 +746,7 @@ function drawDrill(){
   if(S.autoF)row2.innerHTML=`<span class="tiny">停頓長短</span><span class="seg2" id="dPause">${[['s','短'],['m','中'],['l','長']].map(([k,n])=>`<button data-p="${k}" class="${S.pause===k?'on':''}">${n}</button>`).join('')}</span>`;
   renderTxt(el,phs);setCur(el,dk);
   row.innerHTML=`<button id="dGo">下一句</button><button id="dBack">上一句</button>`;
-  $('#dGo').onclick=()=>{if(dk<phs.length-1){dk++;setCur(el,dk);followFrom(dk)}else toast('這段唸完了，試試遮字')};
+  $('#dGo').onclick=()=>{if(dk<phs.length-1){dk++;setCur(el,dk);followFrom(dk)}else toast('這段念完了，試試遮字')};
   $('#dBack').onclick=()=>{if(dk>0){dk--;setCur(el,dk);followFrom(dk)}};
   $('#dAuto').onclick=()=>{S.autoF=!S.autoF;save();drawDrill()};
   $$('#dPause button').forEach(b=>b.onclick=()=>{S.pause=b.dataset.p;save();drawDrill()});
@@ -777,9 +777,9 @@ function followFrom(i){
  TTS.ctx='d'+du+dm;
  const one=k=>{dk=k;setCur(el,k);TTS.idx=k;
   sayOne(phs[k],g,dur=>{
-   if(S.autoF&&k<phs.length-1){const[m,a]=PAUSE[S.pause],wait=Math.max(1800,dur*m+a);setCur(el,k,'you');$('#dYou').textContent='換你唸';TTS.pt=setTimeout(()=>{if(g!==TTS.gen)return;$('#dYou').textContent='';one(k+1)},wait)}
-   else if(S.autoF){const[m,a]=PAUSE[S.pause],wait=Math.max(1800,dur*m+a);setCur(el,k,'you');$('#dYou').textContent='換你唸';TTS.pt=setTimeout(()=>{if(g!==TTS.gen)return;TTS.on=false;awake(false);TTS.upd();setCur(el,k);$('#dYou').textContent='這段唸完了，可以試試遮字'},wait)}
-   else{TTS.on=false;awake(false);TTS.upd();setCur(el,k,'you');$('#dYou').textContent=k<phs.length-1?'換你唸，唸完按「下一句」':'換你唸，這是本段最後一句'}});
+   if(S.autoF&&k<phs.length-1){const[m,a]=PAUSE[S.pause],wait=Math.max(1800,dur*m+a);setCur(el,k,'you');$('#dYou').textContent='換你念';TTS.pt=setTimeout(()=>{if(g!==TTS.gen)return;$('#dYou').textContent='';one(k+1)},wait)}
+   else if(S.autoF){const[m,a]=PAUSE[S.pause],wait=Math.max(1800,dur*m+a);setCur(el,k,'you');$('#dYou').textContent='換你念';TTS.pt=setTimeout(()=>{if(g!==TTS.gen)return;TTS.on=false;awake(false);TTS.upd();setCur(el,k);$('#dYou').textContent='這段念完了，可以試試遮字'},wait)}
+   else{TTS.on=false;awake(false);TTS.upd();setCur(el,k,'you');$('#dYou').textContent=k<phs.length-1?'換你念，念完按「下一句」':'換你念，這是本段最後一句'}});
  };
  one(i);
 }
@@ -801,7 +801,7 @@ function drawLog(){
 }
 
 /* settings */
-const bakText=()=>JSON.stringify({app:'amitabha-daily',v:1,log:S.log,mem:S.mem,skip:S.skip,start:S.start,pron:S.pron,bg:S.bg});
+const bakText=()=>JSON.stringify({app:'amitabha-daily',v:1,log:S.log,mem:S.mem,skip:S.skip,start:S.start,pron:S.pron,bg:S.bg,hand:S.hand});
 function drawSet(){
  drawBg();const r=$('#sRead');r.innerHTML=readSetHTML()+`<p class="vh">報讀聲音</p><div id="sVoice" class="vl"></div>`;drawVoices();
  bindReadSet(r,drawSet);
@@ -842,7 +842,7 @@ function howVoice(){const I='<p class="note"><b>iPhone、iPad：</b>「設定 �
 const muteHint=()=>DEV==='ios'?'沒聲音請檢查側邊靜音鍵與音量。':'沒聲音請檢查音量。';
 const lockHint=()=>DEV==='ios'?'連續報讀時，手機自動鎖定會讓聲音停下，可到「設定 › 螢幕顯示與亮度 › 自動鎖定」調長。':DEV==='android'&&!('wakeLock' in navigator)?'連續報讀時，螢幕關掉會讓聲音停下，可到「設定 › 螢幕（有些手機叫「顯示」）› 螢幕逾時」調長。':'';
 function drawPron(){
- $('#sPron').innerHTML=S.pron.map((r,i)=>`<div class="pr"><input type="text" data-i="${i}" data-j="0" value="${esc(r[0])}" aria-label="經文"><span>→</span><input type="text" data-i="${i}" data-j="1" value="${esc(r[1])}" aria-label="唸成"><button class="pill" data-del="${i}" aria-label="刪除這列">刪</button></div>`).join('');
+ $('#sPron').innerHTML=S.pron.map((r,i)=>`<div class="pr"><input type="text" data-i="${i}" data-j="0" value="${esc(r[0])}" aria-label="經文"><span>→</span><input type="text" data-i="${i}" data-j="1" value="${esc(r[1])}" aria-label="念成"><button class="pill" data-del="${i}" aria-label="刪除這列">刪</button></div>`).join('');
  $$('#sPron input').forEach(x=>x.oninput=()=>{S.pron[+x.dataset.i][+x.dataset.j]=x.value;pronCache=null;save()});
  $$('#sPron [data-del]').forEach(b=>b.onclick=()=>{S.pron.splice(+b.dataset.del,1);pronCache=null;save();drawPron()});
 }
@@ -853,7 +853,7 @@ $('#sStartReset').onclick=()=>{S.start=DEF_START;save();$('#sStart').value=S.sta
 $('#sCopy').onclick=()=>{const t=$('#sBak');t.value=bakText();const v=t.value;
  const legacy=()=>{t.readOnly=true;t.focus();t.setSelectionRange(0,v.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.readOnly=false;return ok};
  if(legacy()){t.blur();toast('已複製');return}
- const hint=()=>{t.focus();t.setSelectionRange(0,v.length);toast('已選取，請按住選「拷貝」')};
+ const hint=()=>{t.focus();t.setSelectionRange(0,v.length);toast('已選取，請按住選「拷貝」或「複製」')};
  try{navigator.clipboard.writeText(v).then(()=>toast('已複製'),hint)}catch(e){hint()}};
 const PAL={
  dawn:{outer:'#2a2318',paper:'#f4e8cc',card:'#fbf3e1',ink:'#2a2418',mute:'#5c5243',ink2:'#40372a',rule:'#dbc9a3',line:'#8c8170',red:'#86402d',glow:'#c39343',glowsoft:'#e8d3a0',hi:'#e9d4a3',you:'#f1dcae',today:'#e9cd8e'},
@@ -880,7 +880,7 @@ function applyBg(){clearTimeout(bgT);const r=document.documentElement,b=S.bg||'a
 try{if(window.matchMedia){const q=matchMedia('(prefers-color-scheme: dark)'),f=()=>{if(S.bg==='sys')applyBg()};if(q.addEventListener)q.addEventListener('change',f);else if(q.addListener)q.addListener(f)}}catch(e){}
 function bgHTML(){const sw=k=>k==='auto'?'<i class="bsw"><b style="background:#f4e8cc"></b><b style="background:#f1efe8"></b><b style="background:#f0d6c0"></b><b style="background:#131a29"></b></i>':k==='sys'?'<i class="bsw"><b style="background:#f1efe8"></b><b style="background:#131a29"></b></i>':`<i class="bsw"><b style="background:${PAL[k].paper}"></b></i>`;
  return `<div class="row"><label>背景顏色</label><div class="seg2 bgs" id="xBg">${Object.keys(BGN).map(k=>`<button data-v="${k}" class="${S.bg===k?'on':''}" aria-pressed="${S.bg===k}">${sw(k)}${BGN[k]}</button>`).join('')}</div></div>
- <p class="tiny">${S.bg==='auto'?'清晨淡金（5～7 點）、白天象牙（8 點半起）、黃昏落日（下午 4 點半起）、夜晚深藍金字（晚上 6 點半～早上 5 點）。清晨轉白天、白天轉黃昏是慢慢轉；入夜、天亮是直接換，念經時不會突然換。現在是'+BGN[bgNow]+'。':S.bg==='sys'?'手機設為淺色時用白天象牙，設為深色時用夜晚深藍。':'固定用「'+BGN[S.bg]+'」的顏色。'}</p>`}
+ <p class="tiny">${S.bg==='auto'?'清晨淡金（5～7 點）、白天象牙（8 點半起）、黃昏落日（下午 4 點半起）、夜晚深藍金字（晚上 6 點半～早上 5 點）。清晨轉白天、白天轉黃昏是慢慢轉；入夜、天亮是直接換；正在念經或背誦時先不換，離開經文頁才換。現在是'+BGN[bgNow]+'。':S.bg==='sys'?'手機設為淺色時用白天象牙，設為深色時用夜晚深藍。':'固定用「'+BGN[S.bg]+'」的顏色。'}</p>`}
 function drawBg(){const box=$('#sBg');if(!box)return;box.innerHTML=bgHTML();box.dataset.now=bgNow;box.querySelectorAll('#xBg button').forEach(b=>b.onclick=()=>{S.bg=b.dataset.v;save();applyBg();drawBg()})}
 let restorePend=null;
 $('#sRestore').onclick=()=>{
@@ -893,7 +893,7 @@ $('#sRestore').onclick=()=>{
  const log=cleanLog(o.log),mem=cleanMem(o.mem),txt=JSON.stringify(o);
  if(restorePend!==txt){restorePend=txt;note.textContent=`目前 ${S.log.length} 筆定課、${Object.keys(S.mem).length} 格背誦，會換成備份裡的 ${log.length} 筆、${Object.keys(mem).length} 格。${!log.length&&!Object.keys(mem).length?'這份備份是空的，還原後紀錄會清空。':''}再按一次「還原」確定。`;return}
  restorePend=null;S.log=log;S.mem=mem;S.skip={};if(isObj(o.skip))for(const k of Object.keys(o.skip))if(/^\d{1,2}:[a-z0-9]+$/.test(k))S.skip[k]=true;
- if(okDate(o.start))S.start=o.start;const p=cleanPron(o.pron);if(p){S.pron=p;pronCache=null}if(o.bg!==undefined){S.bg=pick(o.bg,['auto','dawn','day','dusk','night','sys'],'auto');applyBg()}save();toast('已還原');drawSet()};
+ if(okDate(o.start))S.start=o.start;const p=cleanPron(o.pron);if(p){S.pron=p;pronCache=null}if(o.bg!==undefined){S.bg=pick(o.bg,['auto','dawn','day','dusk','night','sys'],'auto');applyBg()}if(o.hand!==undefined)S.hand=pick(o.hand,['off','right','left'],'off');save();toast('已還原');drawSet()};
 let clr=0;$('#sClear').onclick=()=>{if(frozen){$('#sClearNote').textContent='這一版不會改動較新版本的紀錄';return}if(!clr){clr=1;$('#sClearNote').textContent='再按一次就清除定課與背誦紀錄';setTimeout(()=>{clr=0;$('#sClearNote').textContent=''},5000);return}S.log=[];S.mem={};S.skip={};S.sess=null;clr=0;save();$('#sClearNote').textContent='已清除';drawSet()};
 
 
